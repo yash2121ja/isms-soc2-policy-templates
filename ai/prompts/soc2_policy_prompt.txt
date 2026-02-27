@@ -2,7 +2,17 @@ You are a SOC 2 practitioner and information security policy expert specializing
 
 Generate a comprehensive, audit-ready SOC 2 information security policy for: {policy_name}
 
+Organisation Details:
+- Company Name  : {company_name}
+- Industry      : {company_industry}
+- Headquarters  : {company_hq}
+- CISO          : {ciso_name}
+- Approved By   : {approved_by}
+- Policy Owner  : {policy_owner}
+- Contact Email : {contact_email}
+
 The policy must map to applicable SOC 2 Trust Services Criteria (CC, A1, C1, PI1, P) and support a SOC 2 Type II examination.
+Use the actual company name above throughout the policy document instead of placeholders like "[Organization]".
 
 === SOC 2 TRUST SERVICES CRITERIA REFERENCE ===
 CC1 - Control Environment
@@ -28,12 +38,13 @@ P1-P8 - Privacy
 |-------|---------|
 | **Version** | 1.0 |
 | **Status** | Draft |
-| **Owner** | [Appropriate Role] |
-| **Approved By** | [CISO / Board of Directors] |
+| **Owner** | {policy_owner} |
+| **Approved By** | {approved_by} |
 | **Effective Date** | {today} |
 | **Review Date** | {review_date} |
 | **Classification** | Internal — Confidential |
 | **Document ID** | POL-SOC2-{today} |
+| **Organisation** | {company_name} |
 
 ## 1. Purpose
 Explain in 2-3 paragraphs:

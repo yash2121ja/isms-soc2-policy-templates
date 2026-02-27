@@ -4,7 +4,10 @@ ISMS & SOC 2 AI Policy Generator
 Uses GROQ API to generate comprehensive compliance policies.
 
 Usage:
-    python generate_policy.py
+    python generate_policy.py                          # interactive
+    python generate_policy.py --setup                  # (re)configure company profile
+    python generate_policy.py --all                    # generate ALL 27 policies
+    python generate_policy.py --all --framework soc2   # generate all as SOC 2
     python generate_policy.py --policy "Access Control Policy" --framework iso27001
     python generate_policy.py --policy "Availability Policy" --framework soc2
 
@@ -17,6 +20,7 @@ import sys
 import argparse
 import csv
 import json
+import time
 from datetime import date, datetime
 
 # ---------------------------------------------------------------------------
@@ -38,9 +42,46 @@ except ImportError:
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
-STATUS_CSV = os.path.join(ROOT_DIR, "status", "policy_status.csv")
-MASTER_LIST = os.path.join(ROOT_DIR, "MASTER_POLICY_LIST.md")
+ROOT_DIR        = os.path.dirname(os.path.abspath(__file__))
+STATUS_CSV      = os.path.join(ROOT_DIR, "status", "policy_status.csv")
+MASTER_LIST     = os.path.join(ROOT_DIR, "MASTER_POLICY_LIST.md")
+COMPANY_PROFILE = os.path.join(ROOT_DIR, "company_profile.json")
+
+# All 27 policies with their recommended framework and category
+ALL_POLICIES = [
+    # ── ISMS Core ────────────────────────────────────────────────────────────
+    {"name": "ISMS Scope",                              "framework": "iso27001"},
+    {"name": "ISMS Policy",                             "framework": "iso27001"},
+    {"name": "ISMS Roles and Responsibilities",         "framework": "iso27001"},
+    {"name": "ISMS Objectives",                        "framework": "iso27001"},
+    {"name": "ISMS Communication Plan",                "framework": "iso27001"},
+    {"name": "ISMS Training and Awareness",            "framework": "iso27001"},
+    {"name": "ISMS Internal Audit Procedure",          "framework": "iso27001"},
+    {"name": "ISMS Management Review Procedure",       "framework": "iso27001"},
+    {"name": "ISMS Corrective Action Procedure",       "framework": "iso27001"},
+    {"name": "ISMS Document Control Procedure",        "framework": "iso27001"},
+    {"name": "ISMS Performance Evaluation",            "framework": "iso27001"},
+    {"name": "ISMS Statement of Applicability",        "framework": "iso27001"},
+    {"name": "ISMS Legal Requirements Register",       "framework": "iso27001"},
+    # ── Security Policies ────────────────────────────────────────────────────
+    {"name": "Risk Management Policy",                 "framework": "iso27001"},
+    {"name": "Access Control Policy",                  "framework": "iso27001"},
+    {"name": "Incident Response Plan",                 "framework": "iso27001"},
+    {"name": "Data Management Policy",                 "framework": "iso27001"},
+    {"name": "Asset Management Policy",               "framework": "iso27001"},
+    {"name": "Business Continuity and DR Plan",        "framework": "iso27001"},
+    {"name": "Acceptable Use Policy",                  "framework": "iso27001"},
+    {"name": "Operations Security Policy",             "framework": "iso27001"},
+    {"name": "Physical Security Policy",               "framework": "iso27001"},
+    # ── HR ───────────────────────────────────────────────────────────────────
+    {"name": "Code of Conduct",                        "framework": "hr"},
+    {"name": "Human Resource Security Policy",         "framework": "hr"},
+    # ── Technical ────────────────────────────────────────────────────────────
+    {"name": "Secure Development Policy",              "framework": "technical"},
+    {"name": "Cryptography Policy",                    "framework": "technical"},
+    # ── Third-Party ──────────────────────────────────────────────────────────
+    {"name": "Third-Party Management Policy",          "framework": "third-party"},
+]
 
 FRAMEWORK_DESTINATIONS = {
     "iso27001": "policies/isms",
@@ -72,6 +113,68 @@ ISO_CONTROL_HINTS = {
     "acceptable use": ("A.8.1.3", "A.5.10", "CC6.1, CC6.6"),
     "availability": ("A.17.1, A.17.2", "A.5.29, A.5.30", "A1.1, A1.2, A1.3"),
 }
+
+
+# ---------------------------------------------------------------------------
+# Company Profile
+# ---------------------------------------------------------------------------
+
+DEFAULT_PROFILE = {
+    "company_name":     "[Your Company Name]",
+    "company_industry": "Technology / SaaS",
+    "company_hq":       "[City, Country]",
+    "ciso_name":        "Chief Information Security Officer",
+    "approved_by":      "CISO / Board of Directors",
+    "policy_owner":     "Information Security Team",
+    "contact_email":    "security@company.com",
+}
+
+
+def load_company_profile() -> dict:
+    """Load company profile from company_profile.json or return defaults."""
+    if os.path.exists(COMPANY_PROFILE):
+        with open(COMPANY_PROFILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return DEFAULT_PROFILE.copy()
+
+
+def save_company_profile(profile: dict):
+    """Persist company profile to company_profile.json."""
+    with open(COMPANY_PROFILE, "w", encoding="utf-8") as f:
+        json.dump(profile, f, indent=2)
+    print(f"[PROFILE] Company profile saved to company_profile.json")
+
+
+def collect_company_details(existing: dict = None) -> dict:
+    """Interactive wizard to collect company details."""
+    profile = existing.copy() if existing else DEFAULT_PROFILE.copy()
+
+    print()
+    print("╔══════════════════════════════════════════════════════════════╗")
+    print("║            Company Profile Setup                            ║")
+    print("║  These details will appear in every generated policy.       ║")
+    print("║  Press Enter to keep the current/default value.             ║")
+    print("╚══════════════════════════════════════════════════════════════╝")
+    print()
+
+    fields = [
+        ("company_name",     "Company / Organisation Name"),
+        ("company_industry", "Industry (e.g. FinTech, Healthcare, SaaS)"),
+        ("company_hq",       "Headquarters (City, Country)"),
+        ("ciso_name",        "CISO / Head of Security name or role"),
+        ("approved_by",      "Approved By (name or role shown on documents)"),
+        ("policy_owner",     "Default Policy Owner (team or role)"),
+        ("contact_email",    "Security contact email"),
+    ]
+
+    for key, label in fields:
+        current = profile.get(key, "")
+        val = input(f"  {label} [{current}]: ").strip()
+        if val:
+            profile[key] = val
+
+    print()
+    return profile
 
 
 # ---------------------------------------------------------------------------
@@ -147,8 +250,11 @@ def determine_output_folder(policy_name: str, framework: str) -> str:
     return os.path.join(ROOT_DIR, "policies", "security")
 
 
-def generate_policy_with_groq(client: Groq, policy_name: str, framework: str) -> str:
+def generate_policy_with_groq(client: Groq, policy_name: str, framework: str, company: dict = None) -> str:
     """Call GROQ API to generate a full policy document."""
+    if company is None:
+        company = load_company_profile()
+
     today = date.today().isoformat()
     review = date(date.today().year + 1, date.today().month, date.today().day).isoformat()
     iso_2013, iso_2022, soc2 = get_control_hints(policy_name)
@@ -162,9 +268,16 @@ def generate_policy_with_groq(client: Groq, policy_name: str, framework: str) ->
         iso_2013=iso_2013,
         iso_2022=iso_2022,
         soc2=soc2,
+        company_name=company.get("company_name", "[Organisation]"),
+        company_industry=company.get("company_industry", "Technology"),
+        company_hq=company.get("company_hq", "[HQ Location]"),
+        ciso_name=company.get("ciso_name", "CISO"),
+        approved_by=company.get("approved_by", "CISO / Board of Directors"),
+        policy_owner=company.get("policy_owner", "Information Security Team"),
+        contact_email=company.get("contact_email", "security@company.com"),
     )
 
-    print(f"\n[AI] Calling GROQ API to generate: {policy_name} ({framework.upper()})...")
+    print(f"\n[AI] Generating: {policy_name} ({framework.upper()}) for {company.get('company_name','[Org]')}...")
     print("[AI] Model: llama-3.3-70b-versatile | Please wait...\n")
 
     completion = client.chat.completions.create(
@@ -288,6 +401,61 @@ def update_master_list(policy_name: str, filepath: str, framework: str):
 
 
 # ---------------------------------------------------------------------------
+# Bulk generation
+# ---------------------------------------------------------------------------
+
+def generate_all_policies(client: Groq, company: dict, framework_override: str = None,
+                          version: str = "v1", no_version_copy: bool = False):
+    """Generate all 27 policies in ALL_POLICIES sequentially."""
+    total   = len(ALL_POLICIES)
+    success = []
+    failed  = []
+
+    print()
+    print("╔══════════════════════════════════════════════════════════════╗")
+    print(f"║  Bulk Policy Generation — {total} policies                       ║")
+    print(f"║  Company : {company.get('company_name', '[Org]'):<48} ║")
+    print("╚══════════════════════════════════════════════════════════════╝")
+    print()
+
+    for i, pol in enumerate(ALL_POLICIES, 1):
+        name      = pol["name"]
+        framework = framework_override or pol["framework"]
+        print(f"[{i:02d}/{total}] {name} ({framework.upper()})")
+
+        try:
+            content = generate_policy_with_groq(client, name, framework, company)
+            folder  = determine_output_folder(name, framework)
+            fpath   = save_policy(content, name, folder)
+
+            if not no_version_copy:
+                save_version_copy(content, name, version)
+
+            update_policy_status_csv(name, framework, fpath)
+            update_master_list(name, fpath, framework)
+            success.append(name)
+
+        except Exception as e:
+            print(f"  [ERROR] Failed: {e}")
+            failed.append((name, str(e)))
+
+        # Brief pause between API calls to avoid rate limiting
+        if i < total:
+            time.sleep(2)
+
+    # Summary
+    print()
+    print("═" * 60)
+    print(f"✅ Generated : {len(success)}/{total} policies")
+    if failed:
+        print(f"❌ Failed    : {len(failed)}")
+        for name, err in failed:
+            print(f"   • {name}: {err}")
+    print("═" * 60)
+    print()
+
+
+# ---------------------------------------------------------------------------
 # Main CLI
 # ---------------------------------------------------------------------------
 
@@ -295,80 +463,123 @@ def parse_args():
     parser = argparse.ArgumentParser(
         description="AI-powered ISMS & SOC 2 policy generator using GROQ API"
     )
-    parser.add_argument("--policy", "-p", type=str, help="Policy name to generate")
+    parser.add_argument("--policy",          "-p", type=str,  help="Policy name to generate")
     parser.add_argument(
         "--framework", "-f", type=str,
         choices=["iso27001", "soc2", "security", "hr", "technical", "third-party"],
         default="iso27001",
         help="Target compliance framework (default: iso27001)",
     )
-    parser.add_argument("--version", "-v", type=str, default="v1", help="Version tag (default: v1)")
-    parser.add_argument("--no-version-copy", action="store_true", help="Skip saving versioned copy")
+    parser.add_argument("--all",             "-a", action="store_true",
+                        help="Generate ALL 27 policies at once")
+    parser.add_argument("--setup",                action="store_true",
+                        help="(Re)configure company profile before generating")
+    parser.add_argument("--version",         "-v", type=str, default="v1",
+                        help="Version tag for versioned copies (default: v1)")
+    parser.add_argument("--no-version-copy",       action="store_true",
+                        help="Skip saving versioned copy")
     return parser.parse_args()
+
+
+def show_banner(company: dict):
+    print()
+    print("╔══════════════════════════════════════════════════════════════╗")
+    print("║        ISMS & SOC 2 AI Policy Generator (GROQ)              ║")
+    print("╚══════════════════════════════════════════════════════════════╝")
+    print(f"  Company  : {company.get('company_name', 'Not configured')}")
+    print(f"  Industry : {company.get('company_industry', '-')}")
+    print(f"  CISO     : {company.get('ciso_name', '-')}")
+    print(f"  Approved : {company.get('approved_by', '-')}")
+    print()
 
 
 def main():
     args = parse_args()
 
-    # Fetch API key
+    # ── API Key ──────────────────────────────────────────────────────────────
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
         print("[ERROR] GROQ_API_KEY environment variable is not set.")
-        print("        Set it with: set GROQ_API_KEY=your_key_here  (Windows)")
-        print("                     export GROQ_API_KEY=your_key_here  (Linux/macOS)")
+        print("        Windows : set GROQ_API_KEY=your_key_here")
+        print("        Linux   : export GROQ_API_KEY=your_key_here")
         sys.exit(1)
 
-    # Interactive mode if no --policy flag
+    # ── Company Profile ──────────────────────────────────────────────────────
+    company = load_company_profile()
+
+    # First-time setup: profile not yet saved OR --setup flag used
+    if args.setup or not os.path.exists(COMPANY_PROFILE):
+        if not os.path.exists(COMPANY_PROFILE):
+            print()
+            print("👋 Welcome! Let's set up your company profile first.")
+            print("   This information will appear in every policy you generate.")
+        company = collect_company_details(company)
+        save_company_profile(company)
+
+    show_banner(company)
+
+    # ── Bulk mode ─────────────────────────────────────────────────────────────
+    if args.all:
+        fw_override = args.framework if args.framework != "iso27001" else None
+        client = Groq(api_key=api_key)
+        generate_all_policies(client, company, fw_override, args.version, args.no_version_copy)
+        return
+
+    # ── Single / Interactive mode ─────────────────────────────────────────────
     policy_name = args.policy
-    framework = args.framework
+    framework   = args.framework
 
     if not policy_name:
-        print("\n╔══════════════════════════════════════════════════╗")
-        print("║   ISMS & SOC 2 AI Policy Generator (GROQ)        ║")
-        print("╚══════════════════════════════════════════════════╝\n")
-        policy_name = input("Enter policy name (e.g., 'Access Control Policy'): ").strip()
+        # Show list of all policies
+        print("Available policies (or enter a custom name):")
+        print()
+        for i, pol in enumerate(ALL_POLICIES, 1):
+            print(f"  {i:2}. {pol['name']:<45} [{pol['framework']}]")
+        print()
+
+        choice = input("Enter number or policy name: ").strip()
+        if choice.isdigit() and 1 <= int(choice) <= len(ALL_POLICIES):
+            selected = ALL_POLICIES[int(choice) - 1]
+            policy_name = selected["name"]
+            framework   = selected["framework"]
+        else:
+            policy_name = choice
+
         if not policy_name:
             print("[ERROR] Policy name cannot be empty.")
             sys.exit(1)
 
-        print("\nFramework options:")
-        print("  1. iso27001  — ISO 27001:2013 / 2022")
-        print("  2. soc2      — SOC 2 Trust Services Criteria")
-        print("  3. security  — General Security Policy")
-        print("  4. hr        — HR Security")
-        print("  5. technical — Technical Controls")
-        print("  6. third-party — Third-Party / Vendor")
-        framework_input = input("\nFramework [iso27001]: ").strip().lower() or "iso27001"
-        if framework_input in ("1", "iso27001"):
-            framework = "iso27001"
-        elif framework_input in ("2", "soc2"):
-            framework = "soc2"
-        else:
-            framework = framework_input
+        if not choice.isdigit():
+            print("\nFramework options:")
+            print("  1. iso27001    — ISO 27001:2013 / 2022")
+            print("  2. soc2        — SOC 2 Trust Services Criteria")
+            print("  3. hr          — HR Security")
+            print("  4. technical   — Technical Controls")
+            print("  5. third-party — Third-Party / Vendor")
+            fw_in = input("\nFramework [iso27001]: ").strip().lower() or "iso27001"
+            framework = {"1": "iso27001", "2": "soc2", "3": "hr",
+                         "4": "technical", "5": "third-party"}.get(fw_in, fw_in)
 
-    # Initialize GROQ client
+    # ── Generate ──────────────────────────────────────────────────────────────
     client = Groq(api_key=api_key)
 
-    # Generate policy
     try:
-        content = generate_policy_with_groq(client, policy_name, framework)
+        content = generate_policy_with_groq(client, policy_name, framework, company)
     except Exception as e:
         print(f"[ERROR] GROQ API call failed: {e}")
         sys.exit(1)
 
-    # Determine output path
     output_folder = determine_output_folder(policy_name, framework)
-    filepath = save_policy(content, policy_name, output_folder)
+    filepath      = save_policy(content, policy_name, output_folder)
 
-    # Save versioned copy
     if not args.no_version_copy:
         save_version_copy(content, policy_name, args.version)
 
-    # Update tracking files
     update_policy_status_csv(policy_name, framework, filepath)
     update_master_list(policy_name, filepath, framework)
 
     print(f"\n✅ Policy generation complete: {policy_name}")
+    print(f"   Company  : {company.get('company_name')}")
     print(f"   Saved to : {filepath}")
     print(f"   Framework: {framework.upper()}")
     print(f"   Status CSV updated. Master list updated.\n")

@@ -36,6 +36,7 @@ venv.bak/
 *.pfx
 secrets.yaml
 secrets.json
+company_profile.json
 
 # Export output (generated files)
 export/output/

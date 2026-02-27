@@ -1,0 +1,28 @@
+Policy Name,Status,Version,Owner,Framework,Last Review,Next Review,File Path
+ISMS Master List of Documents,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/00_isms_master_list.md
+ISMS Scope of the ISMS,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/01_isms_scope.md
+ISMS Information Security Management System Policy,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/02_isms_policy.md
+ISMS Roles Responsibilities Authorities,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/03_isms_roles_responsibilities.md
+ISMS Risk Assessment & Treatment,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/04_isms_risk_assessment.md
+ISMS Control of Documented Information,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/05_isms_documented_information.md
+ISMS Communication Plan,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/06_isms_communication_plan.md
+ISMS Internal Audit Procedure,Draft,1.0,Internal Audit Lead,ISO 27001,2026-02-28,2027-02-28,policies/isms/07_isms_internal_audit.md
+ISMS Management Review Procedure,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/08_isms_management_review.md
+ISMS Corrective Action & Improvement,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/09_isms_corrective_action.md
+ISMS Security Objectives Plan,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/10_isms_security_objectives.md
+ISMS Statement of Applicability,Draft,1.0,CISO,ISO 27001,2026-02-28,2027-02-28,policies/isms/11_isms_statement_of_applicability.md
+ISMS Legal Regulatory Requirements,Draft,1.0,Legal/Compliance,ISO 27001,2026-02-28,2027-02-28,policies/isms/12_isms_legal_requirements.md
+Access Control Policy,Draft,1.0,IT Security Manager,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/security/access_control_policy.md
+Asset Management Policy,Draft,1.0,IT Manager,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/security/asset_management_policy.md
+Business Continuity & DR Plan,Draft,1.0,Business Continuity Lead,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/security/business_continuity_dr_plan.md
+Code of Conduct,Draft,1.0,HR Director,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/hr/code_of_conduct.md
+Cryptography Policy,Draft,1.0,IT Security Manager,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/technical/cryptography_policy.md
+Data Management Policy,Draft,1.0,Data Protection Officer,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/security/data_management_policy.md
+Human Resource Security Policy,Draft,1.0,HR Director,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/hr/human_resource_security_policy.md
+Incident Response Plan,Draft,1.0,IT Security Manager,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/security/incident_response_plan.md
+Acceptable Use Policy,Draft,1.0,IT Manager,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/security/acceptable_use_policy.md
+Operations Security Policy,Draft,1.0,IT Operations Manager,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/security/operations_security_policy.md
+Physical Security Policy,Draft,1.0,Facilities Manager,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/security/physical_security_policy.md
+Risk Management Policy,Draft,1.0,CISO,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/security/risk_management_policy.md
+Secure Development Policy,Draft,1.0,Development Lead,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/technical/secure_development_policy.md
+Third-Party Management Policy,Draft,1.0,Procurement / CISO,ISO 27001 / SOC 2,2026-02-28,2027-02-28,policies/third-party/third_party_management_policy.md

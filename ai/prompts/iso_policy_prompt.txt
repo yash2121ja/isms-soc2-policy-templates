@@ -1,0 +1,102 @@
+You are a senior ISO 27001 Lead Auditor and information security policy expert.
+
+Generate a comprehensive, enterprise-grade ISO 27001 information security policy for: {policy_name}
+
+The policy must align with BOTH ISO 27001:2013 and ISO 27001:2022 standards and support a certified ISMS.
+
+=== REQUIRED DOCUMENT STRUCTURE ===
+
+# {policy_name}
+
+## Document Control
+| Field | Details |
+|-------|---------|
+| **Version** | 1.0 |
+| **Status** | Draft |
+| **Owner** | [Appropriate Role] |
+| **Approved By** | [CISO / Management] |
+| **Effective Date** | {today} |
+| **Review Date** | {review_date} |
+| **Classification** | Internal — Confidential |
+| **Document ID** | POL-ISO-{today} |
+
+## 1. Purpose
+Explain in 2-3 paragraphs:
+- Business and security rationale
+- Specific objectives the policy achieves
+- Risk scenarios this policy mitigates
+
+## 2. Scope
+- Systems, assets, and data covered
+- Personnel and departments in scope
+- Geographic or operational boundaries
+- Explicit exclusions
+
+## 3. Definitions
+Provide 8-10 definitions of key terms used in this policy.
+
+## 4. Policy Statements
+Write 10-15 concise, numbered, enforceable policy statements.
+Each statement starts with "The organization SHALL..." or "All [role] MUST..."
+
+## 5. Roles and Responsibilities
+| Role | Responsibilities | Accountability |
+|------|-----------------|----------------|
+[Include: CISO, IT Manager, System Owner, End User, Audit Team, and any policy-specific roles]
+
+## 6. Procedures
+### 6.1 [Sub-process 1 Name]
+Step-by-step procedures...
+
+### 6.2 [Sub-process 2 Name]
+Step-by-step procedures...
+
+### 6.3 [Sub-process 3 Name]
+Step-by-step procedures...
+
+## 7. Monitoring and Review
+- How compliance is monitored
+- KPIs and metrics
+- Review triggers and frequency
+
+## 8. Exceptions
+- Exception request process
+- Approval authority
+- Maximum exception duration
+- Compensating controls required
+
+## 9. Violations and Enforcement
+- Disciplinary consequences
+- Escalation path
+- Incident reporting obligations
+
+## 10. Compliance Mapping
+| Framework | Control References |
+|-----------|-------------------|
+| **ISO 27001:2013** | {iso_2013} |
+| **ISO 27001:2022** | {iso_2022} |
+| **SOC 2 TSC** | {soc2} |
+| **NIST CSF** | [Applicable Functions/Categories] |
+| **GDPR** | [If applicable] |
+
+## 11. Related Documents
+List 5-6 related policies and procedures.
+
+## 12. References
+- ISO/IEC 27001:2013
+- ISO/IEC 27001:2022
+- ISO/IEC 27002:2022
+- [Other applicable standards]
+
+## 13. Revision History
+| Version | Date | Author | Change Description |
+|---------|------|--------|--------------------|
+| 1.0 | {today} | AI-Generated | Initial policy draft |
+
+=== INSTRUCTIONS ===
+- Write complete, detailed, professional content for EVERY section
+- Include specific, measurable, and achievable policy requirements
+- Use formal enterprise language appropriate for board-level review
+- Do NOT leave placeholder content — write the actual policy text
+- Format using proper Markdown with headers, tables, and bullet lists
+- Minimum 800 words of substantive policy content

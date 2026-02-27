@@ -1,0 +1,428 @@
+---
+# ISMS & SOC 2 Policy Metadata
+# Version: 1.0
+# Last Updated: 2026-02-28
+# Purpose: Structured metadata for all policies in the repository
+
+organization:
+  name: "[Your Organization Name]"
+  industry: "[Industry Sector]"
+  country: "[Country]"
+  frameworks:
+    - ISO 27001:2013
+    - ISO 27001:2022
+    - SOC 2 Type II
+
+review_cycle_days: 365
+default_owner: CISO
+
+policies:
+
+  # ── ISMS Core Documents ──────────────────────────────────────────────────
+
+  - id: "00"
+    name: ISMS Master List of Documents
+    file: policies/isms/00_isms_master_list.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.7.5"]
+      iso27001_2022: ["A.5.37"]
+      soc2: ["CC2.1"]
+
+  - id: "01"
+    name: ISMS Scope of the ISMS
+    file: policies/isms/01_isms_scope.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["Clause 4.3"]
+      iso27001_2022: ["Clause 4.3"]
+      soc2: ["CC1.1", "CC1.2"]
+
+  - id: "02"
+    name: ISMS Information Security Management System Policy
+    file: policies/isms/02_isms_policy.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.5.1"]
+      iso27001_2022: ["A.5.1", "A.5.2"]
+      soc2: ["CC1.3", "CC2.1"]
+
+  - id: "03"
+    name: ISMS Roles Responsibilities Authorities
+    file: policies/isms/03_isms_roles_responsibilities.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.6.1"]
+      iso27001_2022: ["A.5.2", "A.6.1"]
+      soc2: ["CC1.3", "CC1.4"]
+
+  - id: "04"
+    name: ISMS Risk Assessment & Treatment
+    file: policies/isms/04_isms_risk_assessment.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["Clause 6.1"]
+      iso27001_2022: ["Clause 6.1"]
+      soc2: ["CC3.1", "CC3.2", "CC3.3"]
+
+  - id: "05"
+    name: ISMS Control of Documented Information
+    file: policies/isms/05_isms_documented_information.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.7.5"]
+      iso27001_2022: ["A.5.37"]
+      soc2: ["CC2.1", "CC2.2"]
+
+  - id: "06"
+    name: ISMS Communication Plan
+    file: policies/isms/06_isms_communication_plan.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["Clause 7.4"]
+      iso27001_2022: ["Clause 7.4"]
+      soc2: ["CC2.3"]
+
+  - id: "07"
+    name: ISMS Internal Audit Procedure
+    file: policies/isms/07_isms_internal_audit.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: Internal Audit Lead
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["Clause 9.2"]
+      iso27001_2022: ["Clause 9.2"]
+      soc2: ["CC4.1", "CC4.2"]
+
+  - id: "08"
+    name: ISMS Management Review Procedure
+    file: policies/isms/08_isms_management_review.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["Clause 9.3"]
+      iso27001_2022: ["Clause 9.3"]
+      soc2: ["CC5.1", "CC5.2"]
+
+  - id: "09"
+    name: ISMS Corrective Action & Improvement
+    file: policies/isms/09_isms_corrective_action.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["Clause 10.1"]
+      iso27001_2022: ["Clause 10.2"]
+      soc2: ["CC4.2", "CC5.3"]
+
+  - id: "10"
+    name: ISMS Security Objectives Plan
+    file: policies/isms/10_isms_security_objectives.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["Clause 6.2"]
+      iso27001_2022: ["Clause 6.2"]
+      soc2: ["CC5.1", "CC5.2"]
+
+  - id: "11"
+    name: ISMS Statement of Applicability
+    file: policies/isms/11_isms_statement_of_applicability.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.6.1.3"]
+      iso27001_2022: ["Clause 6.1.3"]
+      soc2: ["CC2.1"]
+
+  - id: "12"
+    name: ISMS Legal Regulatory Requirements
+    file: policies/isms/12_isms_legal_requirements.md
+    category: isms
+    status: Draft
+    version: "1.0"
+    owner: Legal/Compliance
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.18.1"]
+      iso27001_2022: ["A.5.31", "A.5.34"]
+      soc2: ["CC9.9", "P1.1"]
+
+  # ── Security Policies ────────────────────────────────────────────────────
+
+  - id: "S01"
+    name: Access Control Policy
+    file: policies/security/access_control_policy.md
+    category: security
+    status: Draft
+    version: "1.0"
+    owner: IT Security Manager
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.9.1", "A.9.2", "A.9.4"]
+      iso27001_2022: ["A.5.15", "A.5.16", "A.5.18"]
+      soc2: ["CC6.1", "CC6.2", "CC6.3"]
+
+  - id: "S02"
+    name: Asset Management Policy
+    file: policies/security/asset_management_policy.md
+    category: security
+    status: Draft
+    version: "1.0"
+    owner: IT Manager
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.8.1", "A.8.2", "A.8.3"]
+      iso27001_2022: ["A.5.9", "A.5.10", "A.5.11"]
+      soc2: ["CC6.1", "CC9.1"]
+
+  - id: "S03"
+    name: Business Continuity & DR Plan
+    file: policies/security/business_continuity_dr_plan.md
+    category: security
+    status: Draft
+    version: "1.0"
+    owner: Business Continuity Lead
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.17.1", "A.17.2"]
+      iso27001_2022: ["A.5.29", "A.5.30"]
+      soc2: ["A1.1", "A1.2", "A1.3", "CC9.1"]
+
+  - id: "S04"
+    name: Code of Conduct
+    file: policies/hr/code_of_conduct.md
+    category: hr
+    status: Draft
+    version: "1.0"
+    owner: HR Director
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.7.1", "A.7.2"]
+      iso27001_2022: ["A.6.1", "A.6.2"]
+      soc2: ["CC1.1", "CC1.4"]
+
+  - id: "S05"
+    name: Cryptography Policy
+    file: policies/technical/cryptography_policy.md
+    category: technical
+    status: Draft
+    version: "1.0"
+    owner: IT Security Manager
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.10.1"]
+      iso27001_2022: ["A.8.24"]
+      soc2: ["CC6.1", "CC6.7"]
+
+  - id: "S06"
+    name: Data Management Policy
+    file: policies/security/data_management_policy.md
+    category: security
+    status: Draft
+    version: "1.0"
+    owner: Data Protection Officer
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.8.2", "A.8.3", "A.18.1"]
+      iso27001_2022: ["A.5.9", "A.5.10", "A.5.33"]
+      soc2: ["C1.1", "C1.2", "P1.1"]
+
+  - id: "S07"
+    name: Human Resource Security Policy
+    file: policies/hr/human_resource_security_policy.md
+    category: hr
+    status: Draft
+    version: "1.0"
+    owner: HR Director
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.7.1", "A.7.2", "A.7.3"]
+      iso27001_2022: ["A.6.1", "A.6.2", "A.6.5"]
+      soc2: ["CC1.3", "CC1.4"]
+
+  - id: "S08"
+    name: Incident Response Plan
+    file: policies/security/incident_response_plan.md
+    category: security
+    status: Draft
+    version: "1.0"
+    owner: IT Security Manager
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.16.1"]
+      iso27001_2022: ["A.5.24", "A.5.25", "A.5.26"]
+      soc2: ["CC7.3", "CC7.4", "CC7.5"]
+
+  - id: "S09"
+    name: Acceptable Use Policy
+    file: policies/security/acceptable_use_policy.md
+    category: security
+    status: Draft
+    version: "1.0"
+    owner: IT Manager
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.8.1.3"]
+      iso27001_2022: ["A.5.10"]
+      soc2: ["CC6.1", "CC6.6"]
+
+  - id: "S10"
+    name: Operations Security Policy
+    file: policies/security/operations_security_policy.md
+    category: security
+    status: Draft
+    version: "1.0"
+    owner: IT Operations Manager
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.12.1", "A.12.4", "A.12.5"]
+      iso27001_2022: ["A.8.8", "A.8.9", "A.8.15"]
+      soc2: ["CC7.1", "CC7.2", "CC8.1"]
+
+  - id: "S11"
+    name: Physical Security Policy
+    file: policies/security/physical_security_policy.md
+    category: security
+    status: Draft
+    version: "1.0"
+    owner: Facilities Manager
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.11.1", "A.11.2"]
+      iso27001_2022: ["A.7.1", "A.7.2", "A.7.4"]
+      soc2: ["CC6.4", "CC6.5"]
+
+  - id: "S12"
+    name: Risk Management Policy
+    file: policies/security/risk_management_policy.md
+    category: security
+    status: Draft
+    version: "1.0"
+    owner: CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["Clause 6.1", "A.6.1"]
+      iso27001_2022: ["Clause 6.1", "A.5.2"]
+      soc2: ["CC3.1", "CC3.2", "CC3.3", "CC3.4"]
+
+  - id: "S13"
+    name: Secure Development Policy
+    file: policies/technical/secure_development_policy.md
+    category: technical
+    status: Draft
+    version: "1.0"
+    owner: Development Lead
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.14.1", "A.14.2", "A.14.3"]
+      iso27001_2022: ["A.8.25", "A.8.27", "A.8.28"]
+      soc2: ["CC8.1"]
+
+  - id: "S14"
+    name: Third-Party Management Policy
+    file: policies/third-party/third_party_management_policy.md
+    category: third-party
+    status: Draft
+    version: "1.0"
+    owner: Procurement / CISO
+    effective_date: "2026-02-28"
+    review_date: "2027-02-28"
+    approved_by: ""
+    mappings:
+      iso27001_2013: ["A.15.1", "A.15.2"]
+      iso27001_2022: ["A.5.19", "A.5.20", "A.5.21"]
+      soc2: ["CC9.1", "CC9.2"]

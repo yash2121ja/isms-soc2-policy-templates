@@ -1,0 +1,26 @@
+# ISMS & SOC 2 Policy Templates — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# ── AI Policy Generation ──────────────────────────────
+groq>=0.8.0               # GROQ API client (LLaMA models)
+python-dotenv>=1.0.0      # Load GROQ_API_KEY from .env file
+
+# ── Export to Word (.docx) ────────────────────────────
+python-docx>=1.1.0        # Markdown → Word document conversion
+markdown>=3.5.0           # Markdown parsing
+beautifulsoup4>=4.12.0    # HTML parsing for DOCX export
+
+# ── Export to PDF ─────────────────────────────────────
+# Option 1: WeasyPrint (recommended — best HTML/CSS support)
+# weasyprint>=60.0        # Uncomment if WeasyPrint is installed
+# Note: WeasyPrint requires GTK3 runtime on Windows.
+# Install GTK3: https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer
+
+# Option 2: ReportLab (fallback — no external dependencies)
+reportlab>=4.0.0          # PDF generation fallback
+
+# ── YAML Metadata ─────────────────────────────────────
+pyyaml>=6.0.1             # Parse policy-metadata.yaml
+
+# ── CSV / Data Processing ─────────────────────────────
+# csv, pathlib, datetime — included in Python standard library

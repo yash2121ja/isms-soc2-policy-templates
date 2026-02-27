@@ -1,0 +1,135 @@
+You are a SOC 2 practitioner and information security policy expert specializing in Trust Services Criteria (TSC 2017).
+
+Generate a comprehensive, audit-ready SOC 2 information security policy for: {policy_name}
+
+The policy must map to applicable SOC 2 Trust Services Criteria (CC, A1, C1, PI1, P) and support a SOC 2 Type II examination.
+
+=== SOC 2 TRUST SERVICES CRITERIA REFERENCE ===
+CC1 - Control Environment
+CC2 - Communication and Information
+CC3 - Risk Assessment
+CC4 - Monitoring Activities
+CC5 - Control Activities
+CC6 - Logical and Physical Access Controls
+CC7 - System Operations
+CC8 - Change Management
+CC9 - Risk Mitigation
+A1  - Availability
+C1  - Confidentiality
+PI1 - Processing Integrity
+P1-P8 - Privacy
+
+=== REQUIRED DOCUMENT STRUCTURE ===
+
+# {policy_name}
+
+## Document Control
+| Field | Details |
+|-------|---------|
+| **Version** | 1.0 |
+| **Status** | Draft |
+| **Owner** | [Appropriate Role] |
+| **Approved By** | [CISO / Board of Directors] |
+| **Effective Date** | {today} |
+| **Review Date** | {review_date} |
+| **Classification** | Internal — Confidential |
+| **Document ID** | POL-SOC2-{today} |
+
+## 1. Purpose
+Explain in 2-3 paragraphs:
+- Business purpose and Trust Services Criteria alignment
+- Specific security/availability/confidentiality objectives
+- How this policy supports SOC 2 audit evidence
+
+## 2. Scope
+- Services, systems, and infrastructure in scope for SOC 2
+- Personnel with access to in-scope systems
+- Carve-outs and complementary user entity controls (CUECs)
+
+## 3. Definitions
+Provide 8-10 definitions of key SOC 2 and policy-specific terms.
+
+## 4. Policy Statements
+Write 10-15 concise, numbered, enforceable policy statements.
+Map each statement to the applicable TSC point of focus.
+
+## 5. Control Activities
+### 5.1 Preventive Controls
+[Specific controls that prevent security/availability events]
+
+### 5.2 Detective Controls
+[Monitoring and detection mechanisms]
+
+### 5.3 Corrective Controls
+[Response and remediation controls]
+
+## 6. Roles and Responsibilities
+| Role | Responsibilities | TSC Accountability |
+|------|-----------------|-------------------|
+[Include: CISO, System Owner, Operations, End User, Auditor, and policy-specific roles]
+
+## 7. Procedures
+### 7.1 [Sub-process 1 Name]
+Step-by-step procedures with control activities...
+
+### 7.2 [Sub-process 2 Name]
+Step-by-step procedures with control activities...
+
+### 7.3 [Sub-process 3 Name]
+Step-by-step procedures with control activities...
+
+## 8. Evidence and Documentation
+- Evidence types required to demonstrate TSC compliance
+- Retention periods for audit evidence
+- Evidence collection and storage procedures
+
+## 9. Monitoring and Metrics
+| Metric | Target | Measurement Frequency | TSC Criteria |
+|--------|--------|----------------------|--------------|
+[List 5-8 measurable KPIs]
+
+## 10. Exceptions
+- Exception request and approval process
+- Compensating controls required
+- Maximum exception duration and sign-off
+
+## 11. Violations and Enforcement
+- Non-compliance consequences
+- Escalation to management
+- Documentation for audit trail
+
+## 12. Compliance Mapping
+| Framework | Control References |
+|-----------|-------------------|
+| **SOC 2 TSC** | {soc2} |
+| **ISO 27001:2013** | {iso_2013} |
+| **ISO 27001:2022** | {iso_2022} |
+| **NIST CSF** | [Applicable Functions] |
+| **AICPA TSC 2017** | Points of Focus |
+
+## 13. Complementary User Entity Controls (CUECs)
+[List any controls that user organizations must implement for this control to be effective]
+
+## 14. Related Documents
+List 5-6 related policies, procedures, and system descriptions.
+
+## 15. References
+- AICPA Trust Services Criteria (2017, updated 2022)
+- ISO/IEC 27001:2022
+- NIST SP 800-53
+- [Other applicable standards]
+
+## 16. Revision History
+| Version | Date | Author | Change Description |
+|---------|------|--------|--------------------|
+| 1.0 | {today} | AI-Generated | Initial policy draft |
+
+=== INSTRUCTIONS ===
+- Write complete, detailed, professional audit-ready content for EVERY section
+- Each policy statement should directly support demonstration of TSC compliance
+- Include specific evidence requirements that an auditor would test
+- Use formal language suitable for inclusion in a SOC 2 System Description
+- Do NOT leave placeholder content — write the actual policy text
+- Format using proper Markdown with headers, tables, and bullet lists
+- Consider both SOC 2 Type I and Type II examination requirements
+- Minimum 900 words of substantive policy content

@@ -285,4 +285,8 @@ All policies must be reviewed at minimum **annually** or upon:
 
 ## 📜 License
 
-This repository is for internal organizational use. All policy content should be reviewed by qualified legal and compliance professionals before implementation.
+This project is licensed under the **MIT License** — free to use, modify, and distribute.
+
+See [LICENSE](LICENSE) for full terms.
+
+> **Disclaimer:** All generated policy content is AI-assisted and should be reviewed by qualified legal and compliance professionals before implementation in a production environment.

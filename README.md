@@ -35,7 +35,8 @@ isms-soc2-policy-templates/
 ├── README.md                        # This file
 ├── MASTER_POLICY_LIST.md            # Complete list of all policies with status
 ├── policy-metadata.yaml             # Structured metadata for all policies
-├── generate_policy.py               # CLI tool to generate/update policies
+├── generate_policy.py               # CLI tool to generate new policies (AI)
+├── edit_policy.py                   # CLI tool to add/remove/modify policy content (AI)
 │
 ├── export/
 │   ├── export_to_docx.py            # Convert Markdown → Word (.docx)
@@ -106,6 +107,54 @@ The script will:
 3. Save it to the correct `policies/` subfolder
 4. Update `MASTER_POLICY_LIST.md`
 5. Update `status/policy_status.csv`
+
+---
+
+## ✏️ Editing Existing Policies with AI
+
+Use `edit_policy.py` to **add, remove, or modify** content in any existing policy using a plain-English instruction. The AI applies only the change you describe and preserves everything else.
+
+### Interactive Mode (no flags needed)
+
+```bash
+python edit_policy.py
+```
+You will be shown a numbered list of all policies, then prompted for your edit instruction.
+
+### Command-Line Mode
+
+```bash
+# Add a new section
+python edit_policy.py --policy "access_control" --instruction "add a Zero Trust Network Access section under Procedures"
+
+# Remove a section
+python edit_policy.py --policy "incident_response" --instruction "remove the CIRT contact directory section"
+
+# Modify existing content
+python edit_policy.py --policy "risk_management" --instruction "update the risk scoring table to include a residual risk column"
+
+# Add a table row
+python edit_policy.py --policy "data_management" --instruction "add a new row for AI-generated data in the Data Retention schedule with a 3-year retention period"
+
+# Update a policy statement
+python edit_policy.py --policy "access_control" --instruction "update password policy statement to require 16+ character passwords with passphrase support"
+```
+
+### Flags
+
+| Flag | Description |
+|------|-------------|
+| `--policy` / `-p` | Policy keyword or filename (e.g. `access_control`, `incident`) |
+| `--instruction` / `-i` | Plain-English edit instruction |
+| `--no-version` | Skip version bump and version snapshot |
+| `--dry-run` | Print the updated policy to console without saving |
+
+### What happens automatically
+1. AI applies your instruction to the policy content
+2. Version number is bumped (e.g. `1.0` → `1.1`)
+3. A timestamped row is added to the Revision History table
+4. A version snapshot is saved to `versions/v{major}/`
+5. `status/policy_status.csv` is updated with the new version and review date
 
 ---
 
